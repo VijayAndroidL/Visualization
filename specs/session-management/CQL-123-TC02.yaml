@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.json
+# Draft negative case for the blueprint's example story; not yet approved by a QA lead.
+id: CQL-123-TC02
+story: CQL-123
+title: Reject a session with an unknown image
+feature: session-management
+type: [api]
+priority: P2
+risk: medium
+targets: [virtual, real]
+requires:
+  - session.create
+preconditions:
+  - "user has role: developer"
+steps:
+  - given: an authenticated developer
+  - when: they start a session with an image version that does not exist
+  - then: the API rejects the request with a client error (4xx)
+  - and: no session is created for that image
+expected_evidence: [target_log, screenshot]
+automation: { status: automated, owner: qa-team }

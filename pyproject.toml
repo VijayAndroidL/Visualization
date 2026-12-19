@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cqtf"
+version = "0.1.0"
+description = "Test framework for CQuence Loop: one test suite for virtual and real targets"
+requires-python = ">=3.12"
+dependencies = [
+  "httpx>=0.28,<1",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "pytest>=8.3,<10",
+  "pytest-xdist>=3.6,<4",
+  "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+dev = ["coverage>=7.6", "mypy>=1.14", "pre-commit>=4", "ruff>=0.9", "types-PyYAML"]
+
+# Loads the --target/--image/--feature options and the fixtures into pytest.
+[project.entry-points.pytest11]
+cqtf = "cqtf.core.plugins"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.3"
+testpaths = ["unit", "tests"]
+addopts = "--strict-markers --strict-config --import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "PT", "ANN", "TID251"]
+ignore = ["ANN401"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"time.sleep".msg = "Use cqtf.core.retry.wait_until with a timeout."
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests", "unit"]
+plugins = ["pydantic.mypy"]
+explicit_package_bases = true
+mypy_path = "src"
+
+[tool.coverage.run]
+source = ["cqtf"]
+branch = true
+parallel = true
+patch = ["subprocess"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true

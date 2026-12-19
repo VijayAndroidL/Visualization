@@ -1,0 +1,4 @@
+# In-memory simulation. Needs no network or HARMAN access.
+base_url: http://cquence.invalid
+ready_timeout_s: 5
+poll_interval_s: 0.01

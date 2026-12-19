@@ -1,0 +1,17 @@
+name: Test spec
+description: Request a test spec for an approved story
+labels: [test-spec]
+body:
+  - type: input
+    id: story
+    attributes:
+      label: Story ID
+    validations:
+      required: true
+  - type: textarea
+    id: scenarios
+    attributes:
+      label: Scenarios to cover
+      description: Given/When/Then, including negative and boundary cases.
+    validations:
+      required: true

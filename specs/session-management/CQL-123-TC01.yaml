@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.json
+# Example taken from docs/BLUEPRINT.md; replace with a real story.
+id: CQL-123-TC01
+story: CQL-123
+title: Start a virtual target session with a selected image
+feature: session-management
+type: [api]
+priority: P1
+risk: high
+targets: [virtual, real]
+requires:
+  - session.create
+image_min: "2026.10"
+preconditions:
+  - "user has role: developer"
+steps:
+  - given: an authenticated developer
+  - when: they start a session with the selected image
+  - then: session status becomes "running" within 300 s
+  - and: the session and the target report the selected image version
+expected_evidence: [target_log, screenshot]
+automation: { status: automated, owner: qa-team }

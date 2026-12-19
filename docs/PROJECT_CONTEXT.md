@@ -1,43 +1,59 @@
 # Project context
 
-Status as of 2026-12-19: new project, no application code yet.
+Status as of 2026-12-19: the foundation milestone (weeks 1 to 2 of the roadmap in
+[BLUEPRINT.md](BLUEPRINT.md)) is built and runs against a simulated target. Nothing has been
+tested against CQuence itself.
 
-This document was written from the local repository and setup session only. The
-contents of the related Claude Project on claude.ai were not available and are
-not reflected here.
+## Goal
 
-## Goals
+Validate CQuence Loop, HARMAN's browser-based toolchain, with one test suite that runs
+unchanged on virtual targets and on real devices.
 
-- Validate a web-based application (from the README).
-- The repository name suggests an automotive, virtual-loop testing context. The
-  exact meaning is not confirmed; see the open questions.
+## Decisions
 
-## Requirements
-
-None have been confirmed yet.
-
-## Decisions made so far
-
-- This repository is the workspace for the project.
-- `main` is the default branch. Imported project work goes on `project-import`.
+- Python with pytest and httpx. Playwright will be added with the first UI test.
+- Work goes on `project-import`; `main` is the default branch.
 - Passwords and tokens are not committed.
+- The `virtual` and `real` targets stop with an error until their adapters exist, so that a
+  simulated run cannot be mistaken for a product result.
+- A test's requirements live in its spec only, not also in pytest markers as the blueprint
+  shows. This avoids two copies that can disagree.
 
-## Proposed, not decided
+## What is known about the platform
 
-- Python with pytest and Playwright for browser tests. The existing
-  `.gitignore` is a Python template, but no language has been confirmed.
+Seen on 2026-12-19 from the public pages, without signing in:
 
-## Open questions
+- The product is at `https://loop.harman.com`, with its dashboard under `/dashboard/`.
+- The dashboard script has the same names as the open-source Eclipse Che dashboard
+  (`accept-factory-link.js`, DevWorkspace, pod and log channels).
+- Login is OpenID Connect through `https://auth.loop.harman.com`, realm `che`. The browser
+  flow uses an authorization code and a session cookie.
 
-1. Which web application is being validated, and where does it run?
-2. What does "Virtual Loop" mean here: software-in-the-loop testing with
-   simulated vehicle signals, repeated automated browser tests, or something
-   else?
-3. Which language and test tools should be used?
+Inferred, not confirmed: the product is built on Eclipse Che, so a "session" is probably a Che
+DevWorkspace (a Kubernetes resource), not a `/sessions` REST resource as the placeholder
+client assumes. Virtual targets, images and the device farm are probably HARMAN additions that
+the public Che documentation does not cover.
 
-## Open tasks
+## Blocked: needed from HARMAN
 
-- [ ] Bring in the code, requirements and decisions from the Claude Project.
-- [ ] Answer the open questions and record the requirements here.
-- [ ] Choose the tools and create the initial project structure.
-- [ ] Add the first automated test.
+1. CQuence API: which environment tests may use (`loop.harman.com` may be production), how
+   automated tests should sign in, and the calls for starting a workspace and a virtual target.
+   `src/cqtf/clients/api/sessions.py` holds placeholders.
+2. Image store: how to list images, the version format, and the channel names.
+3. Capabilities: how an image or target reports what it supports.
+4. Device farm API: reserve, flash and release.
+5. A test account, and permission to run automated tests with it.
+
+## Assumptions to confirm
+
+- Story `CQL-123` and its two specs are examples. They need real stories and QA approval.
+- The images and capabilities in `src/cqtf/targets/fake.py` are invented.
+
+## Next steps
+
+- [ ] Get the answers above and permission to store this material on GitHub.
+- [ ] Add `VirtualTarget` and its image registry, then a `smoke-virtual` CI job.
+- [ ] Replace the example specs with the first 20 from real stories.
+- [ ] Add page objects and UI tests, then `DeviceFarmTarget` and nightly runs.
+- [ ] Add the launcher, Allure and compliance reports, performance and security layers.
+- [ ] Protect `main`: one review, and the checks `lint`, `unit` and `smoke-fake`.

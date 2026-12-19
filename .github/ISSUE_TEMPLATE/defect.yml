@@ -1,0 +1,26 @@
+name: Defect
+description: The product or the framework behaves incorrectly
+labels: [defect]
+body:
+  - type: input
+    id: spec
+    attributes:
+      label: Spec ID
+  - type: input
+    id: image
+    attributes:
+      label: Image version and target
+      placeholder: 2026.11.2 on virtual
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected result and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link the run and attach logs. Remove secrets first.
