@@ -62,3 +62,7 @@ The rules are in [CLAUDE.md](CLAUDE.md), the full plan in [docs/BLUEPRINT.md](do
 `.claude/agents/` has six role agents, from story analyst to failure triager. `.mcp.json`
 connects the GitHub and Playwright MCP servers. The GitHub server needs a token limited to this
 repository in the `GITHUB_PAT` environment variable.
+
+## Test Cockpit
+
+The [cockpit/](cockpit/) folder holds a separate Streamlit app, the CQuence Loop Test Cockpit. It covers automation planning, a value stream map, continuous improvement, open points and KPIs. It is not part of the `cqtf` package and has its own requirements, tests and CI job; see [cockpit/README.md](cockpit/README.md).

@@ -25,6 +25,7 @@ Activate the virtual environment first (see README.md).
 - `src/cqtf/clients/`: the only code that talks to CQuence.
 - `src/cqtf/core/plugins.py`: pytest options, fixtures and test selection.
 - `unit/`: tests of the framework itself.
+- `cockpit/`: a separate Streamlit app (Test Cockpit), not part of `cqtf`. Its own README and checks apply.
 
 ## Rules
 
